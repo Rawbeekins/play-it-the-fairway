@@ -41,3 +41,4 @@ All course names, ratings, prices, tee times, distances, and open spots in this 
 4. Design golfer profile and preference flows.
 5. Decide whether Base44 or Supabase will own the first backend implementation.
 6. Replace sample records with a real data source only after validating access and permissions.
+Development setup: MacBook remote environment.

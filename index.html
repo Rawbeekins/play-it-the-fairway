@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c2e">
+  <meta name="description" content="Discover golf courses and compare tee times with transparent course spacing and golfer preferences.">
+  <title>Play It The Fairway | Find your kind of round</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Play It The Fairway home">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span>play it <b>the fairway</b></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#courses">Explore courses</a>
+      <a href="#how-it-works">How it works</a>
+      <button class="button button-outline" id="signInButton" type="button">Sign in</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A better way to find your next round</p>
+        <h1>Find your course.<br>Find your kind of round.</h1>
+        <p class="hero-description">Explore courses and tee-time options with the details that matter before you book.</p>
+      </div>
+
+      <form class="search-panel" id="searchForm">
+        <label class="search-field">
+          <span>Location or course</span>
+          <input id="locationInput" type="search" value="Fuquay-Varina, NC" placeholder="City, ZIP or course">
+        </label>
+        <label class="search-field">
+          <span>Date</span>
+          <input id="dateInput" type="date">
+        </label>
+        <label class="search-field">
+          <span>Players</span>
+          <select id="playersInput">
+            <option value="0">Any group size</option>
+            <option value="1">1 player</option>
+            <option value="2">2 players</option>
+            <option value="3">3 players</option>
+            <option value="4">4 players</option>
+          </select>
+        </label>
+        <button class="button button-primary search-button" type="submit">Find tee times <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="demo-note">Demo experience · Course and tee-time information is sample data, not live availability.</p>
+    </section>
+
+    <section class="discovery-section" id="courses">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow eyebrow-dark">Explore</p>
+          <h2>Courses worth a look</h2>
+          <p class="muted">Compare course details and available demo tee times.</p>
+        </div>
+        <label class="sort-control">Sort by
+          <select id="sortInput">
+            <option value="recommended">Recommended</option>
+            <option value="price">Lowest price</option>
+            <option value="rating">Highest rating</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="discovery-layout">
+        <aside class="filters" aria-label="Course filters">
+          <div class="filter-heading"><h3>Refine results</h3><button id="resetFilters" class="text-button" type="button">Reset</button></div>
+          <fieldset>
+            <legend>Course features</legend>
+            <label class="check-row"><input type="checkbox" value="Driving range" class="feature-filter"> Driving range</label>
+            <label class="check-row"><input type="checkbox" value="Practice green" class="feature-filter"> Practice green</label>
+            <label class="check-row"><input type="checkbox" value="Walking friendly" class="feature-filter"> Walking friendly</label>
+          </fieldset>
+          <fieldset>
+            <legend>Group preference</legend>
+            <label class="check-row"><input type="checkbox" value="Relaxed" class="preference-filter"> Relaxed</label>
+            <label class="check-row"><input type="checkbox" value="Social" class="preference-filter"> Social</label>
+            <label class="check-row"><input type="checkbox" value="Focused" class="preference-filter"> Focused</label>
+            <p class="filter-help">Preferences describe what golfers opt into. They do not guarantee pace or round duration.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Maximum price per player</legend>
+            <div class="range-heading"><span>Up to</span><b id="priceValue">$100</b></div>
+            <input id="priceInput" class="price-range" type="range" min="25" max="150" step="5" value="100">
+          </fieldset>
+        </aside>
+
+        <div class="results">
+          <div class="results-summary">
+            <p id="resultCount" aria-live="polite">Loading courses…</p>
+            <span class="muted small">Sample listings for layout testing</span>
+          </div>
+          <div id="courseList" class="course-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="principles" id="how-it-works">
+      <div>
+        <p class="eyebrow">The Play It The Fairway difference</p>
+        <h2>Two useful details.<br>Kept separate.</h2>
+      </div>
+      <div class="principle-card">
+        <span class="principle-number">01</span>
+        <h3>Course tee spacing</h3>
+        <p>The scheduled interval between tee times, established and managed by the golf course.</p>
+      </div>
+      <div class="principle-card">
+        <span class="principle-number">02</span>
+        <h3>Group preference</h3>
+        <p>A golfer-selected preference that helps communicate the kind of group experience they want.</p>
+      </div>
+      <p class="principle-footnote">Neither detail guarantees the pace or duration of a round. Every group must follow the course's pace-of-play policies.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="#"><span class="brand-mark">P</span><span>play it <b>the fairway</b></span></a>
+    <p>Better discovery. Clearer expectations. More time on the course.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

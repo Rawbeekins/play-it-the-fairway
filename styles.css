@@ -34,7 +34,7 @@ nav a:hover, .text-button:hover { color: var(--green); }
 .eyebrow { margin: 0 0 13px; color: var(--lime); font-size: 10px; font-weight: 850; letter-spacing: 1.8px; text-transform: uppercase; }
 .hero h1 { margin: 0; max-width: 740px; font-size: clamp(39px, 5.6vw, 67px); line-height: 1.03; letter-spacing: -3px; }
 .hero-description { max-width: 570px; margin: 18px 0 29px; color: #d1ddd5; font-size: 16px; }
-.search-panel { display: grid; grid-template-columns: 1.5fr 1fr .9fr auto; gap: 9px; padding: 12px; background: white; border-radius: 15px; box-shadow: var(--shadow); }
+.search-panel { display: grid; grid-template-columns: 1.5fr 1fr 1fr .9fr auto; gap: 9px; padding: 12px; background: white; border-radius: 15px; box-shadow: var(--shadow); }
 .search-field { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 4px 12px; border-right: 1px solid var(--line); }
 .search-field span { color: var(--muted); font-size: 9px; font-weight: 850; letter-spacing: 1px; text-transform: uppercase; }
 .search-field input, .search-field select { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 13px; font-weight: 650; }

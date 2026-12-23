@@ -9,7 +9,7 @@ const courses = [
     id: 1,
     name: "Pine Hollow Golf Club",
     location: "Clayton, NC",
-    distanceMiles: 17,
+    distanceMiles: 22,
     rating: 4.6,
     reviewCount: 328,
     type: "Public · 18 holes",
@@ -24,7 +24,7 @@ const courses = [
     id: 2,
     name: "River Ridge Golf Course",
     location: "Raleigh, NC",
-    distanceMiles: 22,
+    distanceMiles: 8,
     rating: 4.4,
     reviewCount: 512,
     type: "Public · 18 holes",
@@ -39,7 +39,7 @@ const courses = [
     id: 3,
     name: "Meadowlands Golf Club",
     location: "Wendell, NC",
-    distanceMiles: 31,
+    distanceMiles: 20,
     rating: 4.7,
     reviewCount: 204,
     type: "Semi-private · 18 holes",
@@ -54,7 +54,7 @@ const courses = [
     id: 4,
     name: "The Oaks at Southpoint",
     location: "Durham, NC",
-    distanceMiles: 43,
+    distanceMiles: 27,
     rating: 4.2,
     reviewCount: 176,
     type: "Public · 18 holes",
@@ -71,13 +71,14 @@ const elements = {
   courseList: document.querySelector("#courseList"),
   resultCount: document.querySelector("#resultCount"),
   priceInput: document.querySelector("#priceInput"),
+  radiusInput: document.querySelector("#radiusInput"),
   priceValue: document.querySelector("#priceValue"),
   sortInput: document.querySelector("#sortInput"),
   searchForm: document.querySelector("#searchForm"),
   toast: document.querySelector("#toast")
 };
 
-const searchState = { location: "Fuquay-Varina, NC", players: 0 };
+const searchState = { location: "Raleigh, NC", players: 0 };
 
 function selectedValues(selector) {
   return [...document.querySelectorAll(`${selector}:checked`)].map(input => input.value);
@@ -87,7 +88,10 @@ function filterCourses() {
   const selectedFeatures = selectedValues(".feature-filter");
   const selectedPreferences = selectedValues(".preference-filter");
   const maxPrice = Number(elements.priceInput.value);
+  const maxDistance = Number(elements.radiusInput.value);
   const playerCount = searchState.players;
+  const location = searchState.location.trim().toLowerCase();
+  const isRaleighSearch = location === "raleigh" || location === "raleigh, nc";
 
   let results = courses.map(course => ({
     ...course,
@@ -97,6 +101,8 @@ function filterCourses() {
       (selectedPreferences.length === 0 || selectedPreferences.includes(teeTime.preference))
     )
   })).filter(course =>
+    isRaleighSearch &&
+    course.distanceMiles <= maxDistance &&
     selectedFeatures.every(feature => course.features.includes(feature)) &&
     course.teeTimes.length > 0
   );
@@ -255,6 +261,7 @@ elements.searchForm.addEventListener("submit", event => {
 
 document.querySelectorAll(".feature-filter, .preference-filter").forEach(input => input.addEventListener("change", renderCourses));
 elements.sortInput.addEventListener("change", renderCourses);
+elements.radiusInput.addEventListener("change", renderCourses);
 elements.priceInput.addEventListener("input", () => {
   elements.priceValue.textContent = `$${elements.priceInput.value}`;
   renderCourses();
@@ -263,6 +270,7 @@ elements.priceInput.addEventListener("input", () => {
 document.querySelector("#resetFilters").addEventListener("click", () => {
   document.querySelectorAll(".feature-filter, .preference-filter").forEach(input => input.checked = false);
   elements.priceInput.value = 100;
+  elements.radiusInput.value = "10";
   elements.priceValue.textContent = "$100";
   elements.sortInput.value = "recommended";
   document.querySelector("#playersInput").value = "0";

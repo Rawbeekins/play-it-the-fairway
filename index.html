@@ -33,12 +33,23 @@
       <form class="search-panel" id="searchForm">
         <label class="search-field">
           <span>Location or course</span>
-          <input id="locationInput" type="search" value="Fuquay-Varina, NC" placeholder="City, ZIP or course">
+          <input id="locationInput" type="search" value="Raleigh, NC" placeholder="City, ZIP or course">
         </label>
+
+        <label class="search-field">
+          <span>Search distance</span>
+          <select id="radiusInput">
+            <option value="10" selected>Within 10 miles</option>
+            <option value="25">Within 25 miles</option>
+            <option value="50">Within 50 miles</option>
+            <option value="75">Within 75 miles</option>
+        </select>
+      </label>
         <label class="search-field">
           <span>Date</span>
           <input id="dateInput" type="date">
         </label>
+
         <label class="search-field">
           <span>Players</span>
           <select id="playersInput">

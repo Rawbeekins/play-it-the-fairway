@@ -84,12 +84,16 @@ function selectedValues(selector) {
   return [...document.querySelectorAll(`${selector}:checked`)].map(input => input.value);
 }
 
+function normalizeSearchText(Value) {
+  return Value.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
 function isRaleighSearch() {
-  const location = searchState.location.trim().toLowerCase();
+  const location = normalizeSearchText(searchState.location);
 
   const isRaleigh = location === "raleigh" || location === "raleigh, nc";
 
-  const isCourse = location !== "" && courses.some(course => course.name.toLowerCase().includes(location));
+  const isCourse = location !== "" && courses.some(course => normalizeSearchText(course.name).includes(location));
   
   return isRaleigh || isCourse;
 }
@@ -100,9 +104,9 @@ function filterCourses() {
   const maxPrice = Number(elements.priceInput.value);
   const maxDistance = Number(elements.radiusInput.value);
   const playerCount = searchState.players;
-  const location = searchState.location.trim().toLowerCase();
+  const location = normalizeSearchText(searchState.location);
   const isRaleighSearch = location === "raleigh" || location === "raleigh, nc";
-  const isCourseSearch = location !== "" && courses.some(course => course.name.toLowerCase().includes(location));
+  const isCourseSearch = location !== "" && courses.some(course => normalizeSearchText(course.name).includes(location));
 
   let results = courses.map(course => ({
     ...course,
@@ -112,7 +116,7 @@ function filterCourses() {
       (selectedPreferences.length === 0 || selectedPreferences.includes(teeTime.preference))
     )
   })).filter(course =>
-  (isCourseSearch ? course.name.toLowerCase().includes(location) : isRaleighSearch &&
+  (isCourseSearch ? normalizeSearchText(course.name).includes(location) : isRaleighSearch &&
     course.distanceMiles <= maxDistance) &&
     selectedFeatures.every(feature => course.features.includes(feature)) &&
     course.teeTimes.length > 0
@@ -270,8 +274,22 @@ function showToast(message) {
 
 elements.searchForm.addEventListener("submit", event => {
   event.preventDefault();
-  searchState.location = document.querySelector("#locationInput").value.trim();
-  searchState.players = Number(document.querySelector("#playersInput").value);
+
+  searchState.location = normalizeSearchText(
+    document.querySelector("#locationInput").value
+  );
+
+  searchState.players = Number(
+    document.querySelector("#playersInput").value
+  );
+
+  if (searchState.location === "") {
+    showToast("Please enter a location or course name.");
+    document.querySelector("#locationInput").focus();
+    renderCourses();
+    return;
+  }
+
   showToast("Search updated. Results still use sample data.");
   renderCourses();
 });

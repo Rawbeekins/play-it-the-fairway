@@ -84,6 +84,16 @@ function selectedValues(selector) {
   return [...document.querySelectorAll(`${selector}:checked`)].map(input => input.value);
 }
 
+function isRaleighSearch() {
+  const location = searchState.location.trim().toLowerCase();
+
+  const isRaleigh = location === "raleigh" || location === "raleigh, nc";
+
+  const isCourse = location !== "" && courses.some(course => course.name.toLowerCase().includes(location));
+  
+  return isRaleigh || isCourse;
+}
+
 function filterCourses() {
   const selectedFeatures = selectedValues(".feature-filter");
   const selectedPreferences = selectedValues(".preference-filter");
@@ -236,7 +246,13 @@ function renderCourses() {
   if (results.length === 0) {
     const empty = document.createElement("div");
     empty.className = "empty-state";
-    empty.textContent = "No matches found. Try removing a filter or increasing your price limit.";
+
+    if (isRaleighSearch()) {
+      empty.textContent = "We couldn't recognize that search. Try a course name or Raleigh, NC.";
+    } else {
+      empty.textContent = "No courses match your current filters. Try adjusting your selections.";
+    }
+    
     elements.courseList.append(empty);
     return;
   }

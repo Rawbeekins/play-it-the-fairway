@@ -92,6 +92,7 @@ function filterCourses() {
   const playerCount = searchState.players;
   const location = searchState.location.trim().toLowerCase();
   const isRaleighSearch = location === "raleigh" || location === "raleigh, nc";
+  const isCourseSearch = location !== "" && courses.some(course => course.name.toLowerCase().includes(location));
 
   let results = courses.map(course => ({
     ...course,
@@ -101,8 +102,8 @@ function filterCourses() {
       (selectedPreferences.length === 0 || selectedPreferences.includes(teeTime.preference))
     )
   })).filter(course =>
-    isRaleighSearch &&
-    course.distanceMiles <= maxDistance &&
+  (isCourseSearch ? course.name.toLowerCase().includes(location) : isRaleighSearch &&
+    course.distanceMiles <= maxDistance) &&
     selectedFeatures.every(feature => course.features.includes(feature)) &&
     course.teeTimes.length > 0
   );

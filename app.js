@@ -67,6 +67,10 @@ const courses = [
   }
 ];
 
+const supportedAreas = [
+  ...new Set(courses.map(course => course.location))
+];
+
 const elements = {
   courseList: document.querySelector("#courseList"),
   resultCount: document.querySelector("#resultCount"),
@@ -88,14 +92,16 @@ function normalizeSearchText(Value) {
   return Value.trim().toLowerCase().replace(/\s+/g, " ");
 }
 
-function isRaleighSearch() {
+
+function isSupportedAreaSearch() {
   const location = normalizeSearchText(searchState.location);
 
-  const isRaleigh = location === "raleigh" || location === "raleigh, nc";
+  return supportedAreas.some(area => {
+    const normalizedArea = normalizeSearchText(area);
+    const city = normalizedArea.split(",")[0];
 
-  const isCourse = location !== "" && courses.some(course => normalizeSearchText(course.name).includes(location));
-  
-  return isRaleigh || isCourse;
+    return location === city || location === normalizedArea;
+  });
 }
 
 function filterCourses() {
@@ -105,7 +111,7 @@ function filterCourses() {
   const maxDistance = Number(elements.radiusInput.value);
   const playerCount = searchState.players;
   const location = normalizeSearchText(searchState.location);
-  const isRaleighSearch = location === "raleigh" || location === "raleigh, nc";
+  const isSupportedArea = isSupportedAreaSearch();
   const isCourseSearch = location !== "" && courses.some(course => normalizeSearchText(course.name).includes(location));
 
   let results = courses.map(course => ({
@@ -116,8 +122,11 @@ function filterCourses() {
       (selectedPreferences.length === 0 || selectedPreferences.includes(teeTime.preference))
     )
   })).filter(course =>
-  (isCourseSearch ? normalizeSearchText(course.name).includes(location) : isRaleighSearch &&
-    course.distanceMiles <= maxDistance) &&
+  (isCourseSearch ? normalizeSearchText(course.name).includes(location) : isSupportedArea && (
+      normalizeSearchText(course.location) === location ||
+      normalizeSearchText(course.location).split(",") [0] === location
+  ) &&
+  (location !== "raleigh" || course.distanceMiles <= maxDistance)) &&
     selectedFeatures.every(feature => course.features.includes(feature)) &&
     course.teeTimes.length > 0
   );
@@ -251,7 +260,7 @@ function renderCourses() {
     const empty = document.createElement("div");
     empty.className = "empty-state";
 
-    if (isRaleighSearch()) {
+    if (!isSupportedAreaSearch()) {
       empty.textContent = "We couldn't recognize that search. Try a course name or Raleigh, NC.";
     } else {
       empty.textContent = "No courses match your current filters. Try adjusting your selections.";
